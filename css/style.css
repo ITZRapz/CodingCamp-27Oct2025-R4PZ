@@ -1,5 +1,98 @@
+/* Custom styles untuk tabel dan status, lebih hidup dan aesthetic */
 body {
-    justify-items: center;
-    align-content: center;
-    height: 100vh;
+    font-family: 'Inter', sans-serif; /* Font aesthetic */
+}
+
+/* Gaya untuk kotak judul */
+.title-box {
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    transition: box-shadow 0.2s;
+}
+
+.title-box:hover {
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* Gaya untuk notifikasi */
+.notification {
+    animation: fadeIn 0.3s ease-in;
+}
+
+.notification.hidden {
+    display: none;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.status-select {
+    padding: 6px;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    font-size: 12px;
+    background: white;
+    color: #374151;
+    transition: border-color 0.2s;
+}
+
+.status-select:focus {
+    outline: none;
+    border-color: #93c5fd;
+}
+
+.belum {
+    background-color: #fce7f3; /* Soft pink untuk belum */
+}
+
+.sedang {
+    background-color: #fef3c7; /* Soft yellow untuk sedang */
+}
+
+.selesai {
+    background-color: #d1fae5; /* Soft green untuk selesai */
+}
+
+.delete-btn {
+    background: #f87171;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+    transition: background 0.2s;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.delete-btn:hover {
+    background: #ef4444;
+}
+
+/* Responsif dan centering untuk tabel */
+table {
+    margin: 0 auto;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+th, td {
+    transition: background 0.2s;
+}
+
+@media (max-width: 768px) {
+    table {
+        font-size: 12px;
+    }
+    th, td {
+        padding: 10px;
+    }
+    main {
+        padding: 20px;
+    }
+    .title-box {
+        padding: 12px;
+    }
 }

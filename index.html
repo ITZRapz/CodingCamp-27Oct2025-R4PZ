@@ -1,68 +1,82 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Todo List - Yama</title>
+    <title>To Do List - R4PZ</title>
 
     <!-- CSS External File Link -->
     <link rel="stylesheet" href="css/style.css">
 
     <!-- Tailwind CSS CDN Link -->
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
 </head>
 
-<body>
-
+<body class="bg-gradient-to-br from-blue-100 via-purple-50 to-pink-100 min-h-screen text-gray-700 font-sans flex flex-col justify-center items-center">
     <!-- Header Content -->
-    <header>
-        <h1 class="text-3xl font-bold">Todo List - Yama</h1>
+    <header class="text-center py-4">
+        <div class="title-box bg-white bg-opacity-95 rounded-lg shadow-sm p-4 mx-4 border border-blue-200">
+            <h1 class="text-2xl font-light text-blue-600">To Do List - R4PZ</h1>
+        </div>
     </header>
 
     <!-- Main Content -->
-    <main>
+    <main class="w-full max-w-2xl bg-white bg-opacity-95 rounded-lg shadow-sm p-6 mx-4 border border-purple-200">
+        <!-- Notification Section -->
+        <div id="notification" class="notification hidden bg-pink-100 border border-pink-300 text-pink-700 px-4 py-3 rounded-md mb-4">
+            <p id="notification-message"></p>
+        </div>
+
         <!-- Form Section -->
-        <section>
-            <form class="flex gap-4 mb-4">
+        <section class="mb-6">
+            <form class="flex flex-col md:flex-row gap-3 mb-4">
                 <!-- Todo Input -->
-                <input class="border p-2 rounded" type="text" id="todo-input" placeholder="Enter a new todo item">
-
+                <input class="border border-blue-300 p-3 rounded-md w-full focus:outline-none focus:ring-2 focus:ring-blue-400 bg-blue-50" type="text" id="todo-input" placeholder="Enter a new todo item">
                 <!-- Date Input -->
-                <input class="border p-2 rounded" type="date" id="todo-date" placeholder="Enter due date">
+                <input class="border border-blue-300 p-3 rounded-md w-full md:w-auto focus:outline-none focus:ring-2 focus:ring-blue-400 bg-blue-50" type="date" id="todo-date">
             </form>
-
             <!-- Add Button -->
-            <button class="border p-2 rounded bg-green-500 text-white" type="button" onclick="addTodo();"
-                id="add-todo-btn">Add
-                Todo</button>
+            <button class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-md transition duration-200 shadow-md" type="button" onclick="addTodo();" id="add-todo-btn">Add Todo</button>
         </section>
 
         <!-- Action Section -->
-        <section class="flex justify-between my-4">
+        <section class="flex flex-col md:flex-row justify-between items-center mb-6 gap-3">
             <!-- Clear All Button -->
-            <button class="border p-2 rounded bg-red-500 text-white" id="clear-all-btn">Clear All Todos</button>
-
+            <button class="bg-red-400 hover:bg-red-500 text-white px-4 py-2 rounded-md transition duration-200 shadow-md" id="clear-all-btn" onclick="clearAllTodos()">Clear All Todos</button>
             <!-- Filter Options -->
-            <button class="border p-2 rounded bg-blue-500 text-white" id="filter-todos-btn">Filter Todos</button>
+            <select id="filter-select" onchange="filterTodos()" class="border border-purple-300 p-2 rounded-md bg-purple-500 text-white focus:outline-none focus:ring-2 focus:ring-purple-400 shadow-md">
+                <option value="all">Filter Todos: All</option>
+                <option value="belum">Belum Dikerjakan</option>
+                <option value="sedang">Sedang Dikerjakan</option>
+                <option value="selesai">Selesai</option>
+            </select>
         </section>
 
-        <!-- Todo List Section -->
-        <section>
-            <ul id="todo-list">
-                <!-- Todo items will be dynamically added here -->
-                <li>No todos available</li>
-            </ul>
+        <!-- Todo List Section (Tabel) -->
+        <section class="overflow-x-auto">
+            <table id="todo-table" class="w-full border-collapse bg-white rounded-lg shadow-sm border border-gray-200">
+                <thead>
+                    <tr class="bg-gradient-to-r from-blue-100 to-purple-100">
+                        <th class="border-b border-gray-200 p-4 text-left font-light text-blue-700">Todo</th>
+                        <th class="border-b border-gray-200 p-4 text-left font-light text-blue-700">Tanggal</th>
+                        <th class="border-b border-gray-200 p-4 text-left font-light text-blue-700">Status</th>
+                        <th class="border-b border-gray-200 p-4 text-left font-light text-blue-700">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="todo-body">
+                    <!-- Todo items will be dynamically added here -->
+                </tbody>
+            </table>
         </section>
     </main>
 
     <!-- Footer Content -->
-    <footer>
-        <p class="text-center text-gray-500">&copy; 2025 Todo List Website - Yama</p>
+    <footer class="text-center py-4 text-purple-500 text-sm">
+        <p>&copy; 2025 To Do List Website - R4PZ</p>
     </footer>
 
     <!-- Javascript External File Link -->
     <script src="js/script.js"></script>
 </body>
-
 </html>
